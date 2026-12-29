@@ -5,8 +5,10 @@ import type { CommandCallback, CommandOptions } from 'tsds-lib';
 import url from 'url';
 import * as constants from './constants.ts';
 
-const _require = typeof require === 'undefined' ? Module.createRequire(import.meta.url) : require;
-const _dirname = path.dirname(typeof __filename === 'undefined' ? url.fileURLToPath(import.meta.url) : __filename);
+// `node -e`, `node -p` and stdin scripts define require and __filename as globals, so a typeof check alone
+// sends the ESM build down the CJS branch there; only the CJS build has module-scoped bindings that differ from the globals.
+const _require = typeof require !== 'undefined' && require !== global.require ? require : Module.createRequire(import.meta.url);
+const _dirname = path.dirname(typeof __filename !== 'undefined' && __filename !== global.__filename ? __filename : url.fileURLToPath(import.meta.url));
 const nodeModules = path.join(_dirname, '..', '..', 'node_modules');
 
 function run(specifier: string, args: string[], options: CommandOptions, callback: CommandCallback) {
