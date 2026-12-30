@@ -1,6 +1,6 @@
 {
   "name": "ts-dev-stack",
-  "version": "1.22.11",
+  "version": "1.22.12",
   "description": "Development stack for TypeScript libraries",
   "keywords": [
     "tsds",
