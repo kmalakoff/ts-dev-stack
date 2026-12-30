@@ -34,6 +34,10 @@ consistent library toolchain.</p>
 <code>test:browser</code>, <code>unlink</code>, <code>validate</code>, and <code>version</code>. Run <code>npx tsds --help</code> for
 the current command list. Command packages are installed on first use when they
 are not already available, so the first run may access the npm registry.</p>
+<p>Each release pins the versions of its default commands. A project's <code>commands</code>,
+or <code>~/.config/tsds/tsdsrc.json</code> (same <code>commands</code> format, for every project on a
+machine), overrides them per command. An entry with an exact version
+(<code>name@1.2.3</code>) is installed and kept at that version.</p>
 <p>Projects can select build targets and override or disable commands with the
 <code>tsds</code> field in <code>package.json</code>. See
 <a href="https://github.com/kmalakoff/parser-multipart">parser-multipart</a> for a working
