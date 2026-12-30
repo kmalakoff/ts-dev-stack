@@ -5,7 +5,7 @@ import assert from 'assert';
 import path from 'path';
 import url from 'url';
 import * as constants from '../../src/constants.ts';
-import runCommand from '../../src/runCommand.ts';
+import runCommand from '../../src/run-command.ts';
 
 const __dirname = path.dirname(typeof __filename !== 'undefined' ? __filename : url.fileURLToPath(import.meta.url));
 const fixturesPath = path.join(__dirname, '..', 'fixtures');

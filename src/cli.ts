@@ -4,7 +4,7 @@ import getopts from 'getopts-compat';
 import path from 'path';
 import url from 'url';
 import * as constants from './constants.ts';
-import runCommand from './runCommand.ts';
+import runCommand from './run-command.ts';
 
 // `node -e`, `node -p` and stdin scripts define require and __filename as globals, so a typeof check alone
 // sends the ESM build down the CJS branch there; only the CJS build has module-scoped bindings that differ from the globals.
