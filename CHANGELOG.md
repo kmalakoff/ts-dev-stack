@@ -2,6 +2,14 @@
 
 All notable changes to ts-dev-stack are documented here.
 
+## [1.23.1] - 2026-12-30
+
+The README documents configuration: where `tsds` looks for commands, the order it uses, the `commands` format and allowed entries, with `.tsdsrc.json` and `package.json` examples.
+
+### Fixed
+
+- A project with both `.tsdsrc.json` and `tsds` settings in package.json now gets the "Conflicting tsds configuration" message instead of a crash.
+
 ## [1.23.0] - 2026-12-30
 
 ### Added

@@ -84,6 +84,17 @@ describe('runCommand', () => {
       });
     });
 
+    describe('conflicting config', () => {
+      it('should call back with an error for .tsdsrc.json plus package.json tsds settings', (done) => {
+        const fixturePath = path.join(fixturesPath, 'config-conflict');
+        runCommand('docs', [], { cwd: fixturePath }, (err) => {
+          assert.ok(err);
+          assert.ok(/Conflicting tsds configuration/.test(err.message));
+          done();
+        });
+      });
+    });
+
     describe('provided config option', () => {
       it('should use commands from provided config', (done) => {
         const config = {

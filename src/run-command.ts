@@ -2,7 +2,7 @@ import fs from 'fs';
 import getopts from 'getopts-compat';
 import Module from 'module';
 import path from 'path';
-import type { CommandCallback, CommandOptions } from 'tsds-lib';
+import type { CommandCallback, CommandOptions, Config } from 'tsds-lib';
 import url from 'url';
 import { homedir } from './compat.ts';
 import * as constants from './constants.ts';
@@ -34,7 +34,12 @@ export default function runCommand(name: string, args: string[], options: Comman
   // deferred: tsds-lib's whole tree is only needed to read project config for a real command
   const loadConfig = _require('tsds-lib').loadConfig;
   const provided = !!options.config;
-  const config = loadConfig(options);
+  let config: Config;
+  try {
+    config = loadConfig(options);
+  } catch (err) {
+    return callback(err as Error);
+  }
   let loaded: LoadedCommands;
   try {
     loaded = loadCommands({
