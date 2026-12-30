@@ -2,6 +2,7 @@
 node_modules/
 dist/
 docs/
+tsdsrc.json
 npm-debug.log*
 .tmp/
 .cache/

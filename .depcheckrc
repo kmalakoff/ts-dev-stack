@@ -1,1 +1,1 @@
-ignores: ["ts-dev-stack", "node-version-use", "install-module-linked-compat"]
+ignores: ["ts-dev-stack", "node-version-use", "install-module-linked-compat", "homedir-polyfill"]

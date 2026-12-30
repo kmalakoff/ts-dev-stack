@@ -46,6 +46,11 @@ The CLI also provides `coverage`, `docs`, `install`, `link`, `publish`,
 the current command list. Command packages are installed on first use when they
 are not already available, so the first run may access the npm registry.
 
+Each release pins the versions of its default commands. A project's `commands`,
+or `~/.config/tsds/tsdsrc.json` (same `commands` format, for every project on a
+machine), overrides them per command. An entry with an exact version
+(`name@1.2.3`) is installed and kept at that version.
+
 Projects can select build targets and override or disable commands with the
 `tsds` field in `package.json`. See
 [parser-multipart](https://github.com/kmalakoff/parser-multipart) for a working
